@@ -1,5 +1,6 @@
 """inference.py - Sample predictions for the report."""
 import numpy as np
+import regression
 
 
 def _first_samples(features, targets, number_of_samples):
@@ -17,7 +18,8 @@ def show_house_price_samples(regression_model, test_features, test_values, numbe
     if len(real_values) == 0:
         print("\nNo test samples to show.")
         return
-    predicted_values = regression_model.predict(features)
+    # The models predict in units of 100,000 dollars, so convert back to dollars.
+    predicted_values = regression.predict_house_values(regression_model, features)
 
     print(f"\n{'Sample':<8}{'Real value':>14}{'Predicted':>14}{'Error':>14}")
     for index, (real, predicted) in enumerate(zip(real_values, predicted_values), start=1):
